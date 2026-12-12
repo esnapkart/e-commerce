@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>snapkart — Log In or Sign Up</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter matching snapkart's bold geometric lowercase typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            'xs': '360px',   // Standard 20:9 smartphones (Xiaomi, Redmi, POCO, Galaxy A/S/M, Vivo, OPPO, Honor, Infinix, Moto, ZTE)
+            'fold': '600px'  // Unfolded Galaxy Z Fold 7/8/8 Ultra & compact tablets
+          },
+          colors: {
+            royal: {
+              DEFAULT: '#002FA7',
+              dark: '#00227A',
+              light: '#EBF0FF',
+              subtle: '#F4F7FF'
+            },
+            emeraldCta: {
+              DEFAULT: '#16A34A',
+              dark: '#15803D'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Royal Blue Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    @media (min-width: 1024px) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0F2F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #002FA7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00227A;
+    }
+
+    html {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Signature Royal Blue (#002FA7) Side Lining Borders across mobile, foldables & 1920x1080 desktop */
+    .snapkart-frame {
+      border-left: 4px solid #002FA7;
+      border-right: 4px solid #002FA7;
+    }
+    @media (min-width: 360px) and (max-width: 599px) {
+      .snapkart-frame {
+        border-left-width: 3px;
+        border-right-width: 3px;
+      }
+    }
+    @media (min-width: 600px) and (max-width: 1023px) {
+      .snapkart-frame {
+        border-left-width: 4px;
+        border-right-width: 4px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .snapkart-frame {
+        border-left-width: 6px;
+        border-right-width: 6px;
+      }
+    }
+
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-[#E6E9EF] text-[#111318] antialiased selection:bg-[#002FA7] selection:text-white">
+
+  <!-- Main Adaptive Shell (1920px Max Width + Signature Royal Blue Side Lining) -->
+  <div class="esnapkart-frame w-full max-w-[1920px] mx-auto min-h-screen bg-white md:bg-[#F0F2F5] shadow-[0_20px_60px_rgba(0,47,167,0.08)] flex flex-col justify-between relative">
+
+    <!-- ==================== MOBILE APP TOP LANGUAGE BAR (<768px) ==================== -->
+    <div class="md:hidden w-full flex items-center justify-between px-4 pt-3 safe-top">
+      <a href="index.html" class="inline-flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-[#002FA7] min-h-[40px]">
+        <span>←</span>
+        <span>Store</span>
+      </a>
+
+      <!-- Centered Language Selector matching mobile app layout -->
+      <div class="relative">
+        <select 
+          id="mobileLangSelect"
+          onchange="syncLanguage(this.value)"
+          aria-label="Select Language"
+          class="appearance-none bg-white border border-gray-300 rounded-md px-3 py-1.5 pr-7 text-xs font-semibold text-gray-700 focus:outline-none focus:border-[#002FA7]">
+          <option value="English (US)">English (US)</option>
+          <option value="English (UK)">English (UK)</option>
+          <option value="नेपाली (Nepali)">नेपाली (Nepali)</option>
+          <option value="हिन्दी (Hindi)">हिन्दी (Hindi)</option>
+          <option value="Español">Español</option>
+          <option value="Français">Français</option>
+        </select>
+        <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-500">▼</span>
+      </div>
+
+      <div class="w-10"></div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 flex flex-col justify-between md:justify-center w-full max-w-[1160px] mx-auto px-4 xs:px-6 sm:px-10 md:px-12 py-6 md:py-14">
+
+      <!-- Split Grid: Stacked Mobile App Layout (<768px) | Two-Column Desktop Split (>=768px) -->
+      <div class="w-full flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 lg:gap-14 my-auto">
+
+        <!-- LEFT COLUMN: Brand Logo Lockup & Tagline -->
+        <div class="w-full md:w-[54%] flex flex-col items-center md:items-start text-center md:text-left pt-4 pb-2 md:py-0 max-w-full">
+          
+          <!-- Tight snapkart Logo Lockup: Oversized Circular tilted-'e' Emblem with unchanged 'snapkart' Wordmark -->
+          <a href="index.html" class="inline-flex items-center justify-center md:justify-start gap-1.5 sm:gap-2 max-w-full group focus:outline-none" aria-label="snapkart home">
+            <svg class="w-[72px] h-[72px] xs:w-[76px] xs:h-[76px] md:w-[90px] md:h-[90px] lg:w-[98px] lg:h-[98px] shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+              <g transform="rotate(-17 60 60)">
+                <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+              </g>
+            </svg>
+            <span class="text-[53px] xs:text-[57px] md:text-[69px] lg:text-[77px] font-extrabold tracking-[-0.04em] text-[#002FA7] leading-none lowercase select-none">
+              snapkart
+            </span>
+          </a>
+
+          <!-- Desktop Brand Tagline (Visible >=768px) -->
+          <p class="hidden md:block mt-5 text-xl lg:text-[26px] font-medium text-gray-800 leading-[1.35] max-w-[490px]">
+            Shop elevated essentials and curated collections with <span class="font-bold text-[#002FA7]">esnapkart.com</span>
+          </p>
+        </div>
+
+        <!-- RIGHT COLUMN: Login Card (White elevated card on Desktop; clean pill inputs on Mobile App) -->
+        <div class="w-full max-w-[420px] md:w-[46%]">
+          
+          <!-- Authenticated Success State Card (Hidden until user logs in or signs up) -->
+          <div id="loggedInPanel" class="hidden bg-white rounded-3xl md:rounded-2xl p-6 sm:p-8 border-2 border-[#002FA7] shadow-xl text-center">
+            <div class="w-16 h-16 rounded-full bg-[#EBF0FF] text-[#002FA7] mx-auto flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#EBF0FF] text-[#002FA7] text-[11px] font-extrabold uppercase tracking-wider mb-2">
+              Signed In
+            </span>
+            <h2 id="welcomeUserHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900">Welcome back to snapkart!</h2>
+            <p id="welcomeUserSubtext" class="text-xs sm:text-sm text-gray-500 mt-1.5">Your curated bag, saved addresses, and private member perks are ready.</p>
+
+            <div class="mt-6 space-y-3">
+              <a href="index.html" class="w-full min-h-[48px] rounded-full md:rounded-xl bg-[#002FA7] hover:bg-[#00227A] text-white text-sm font-extrabold flex items-center justify-center shadow-md transition-all">
+                Continue Shopping on esnapkart.com
+              </a>
+              <button onclick="signOutUser()" class="w-full min-h-[44px] rounded-full md:rounded-xl border border-gray-200 hover:border-[#002FA7] text-gray-700 hover:text-[#002FA7] text-xs font-bold transition-all">
+                Sign out or switch account
+              </button>
+            </div>
+          </div>
+
+          <!-- Login Form Card -->
+          <div id="loginFormCard" class="bg-white md:rounded-2xl md:p-6 lg:p-7 md:shadow-[0_8px_30px_rgba(0,0,0,0.08)] md:border md:border-gray-200/80">
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" novalidate class="space-y-3.5 md:space-y-4">
+              
+              <!-- Inline Validation Error Banner -->
+              <div id="loginErrorBox" class="hidden rounded-2xl md:rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-semibold text-red-700">
+                Please enter a valid mobile number or email and your password.
+              </div>
+
+              <!-- Mobile Number or Email Input (Pill-shaped on Mobile App, clean rounded-xl on Desktop) -->
+              <div>
+                <label for="loginIdentifier" class="sr-only">Mobile number or email</label>
+                <input 
+                  id="loginIdentifier"
+                  type="text" 
+                  autocomplete="username"
+                  placeholder="Mobile number or email"
+                  class="w-full min-h-[52px] md:min-h-[50px] px-5 md:px-4 py-3.5 rounded-full md:rounded-xl bg-white border border-gray-400/80 md:border-gray-300 text-sm sm:text-[15px] text-gray-900 placeholder-gray-500 focus:outline-none focus:border-[#002FA7] focus:ring-2 focus:ring-[#002FA7]/20 transition-all"
+                />
+              </div>
+
+              <!-- Password Input with Show/Hide Eye Toggle -->
+              <div class="relative">
+                <label for="loginPassword" class="sr-only">Password</label>
+                <input 
+                  id="loginPassword"
+                  type="password" 
+                  autocomplete="current-password"
+                  placeholder="Password"
+                  class="w-full min-h-[52px] md:min-h-[50px] pl-5 md:pl-4 pr-12 py-3.5 rounded-full md:rounded-xl bg-white border border-gray-400/80 md:border-gray-300 text-sm sm:text-[15px] text-gray-900 placeholder-gray-500 focus:outline-none focus:border-[#002FA7] focus:ring-2 focus:ring-[#002FA7]/20 transition-all"
+                />
+                <button 
+                  type="button"
+                  onclick="togglePasswordVisibility('loginPassword', 'loginEyeIcon')"
+                  aria-label="Toggle password visibility"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full text-gray-500 hover:text-[#002FA7] flex items-center justify-center transition-colors">
+                  <svg id="loginEyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Full-Width Royal Blue (#002FA7) Log In Button -->
+              <button 
+                id="loginSubmitBtn"
+                type="submit"
+                class="w-full min-h-[50px] md:min-h-[48px] rounded-full md:rounded-xl bg-[#002FA7] hover:bg-[#00227A] active:scale-[0.99] text-white text-[15px] sm:text-base font-extrabold tracking-wide shadow-sm transition-all flex items-center justify-center gap-2">
+                <span id="loginBtnText">Log in</span>
+              </button>
+
+              <!-- Centered Forgot Password Link -->
+              <div class="text-center pt-1">
+                <button 
+                  type="button"
+                  onclick="openForgotModal()"
+                  class="text-xs sm:text-sm font-bold text-gray-800 md:text-[#002FA7] hover:underline min-h-[36px] px-2">
+                  Forgot password?
+                </button>
+              </div>
+
+              <!-- Desktop Divider & Vibrant Accent Create New Account Button (>=768px) -->
+              <div class="hidden md:block pt-2">
+                <div class="border-t border-gray-200 my-4"></div>
+                <div class="text-center">
+                  <button 
+                    type="button"
+                    onclick="openSignupModal()"
+                    class="px-7 min-h-[48px] rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm sm:text-[15px] font-extrabold tracking-wide shadow-sm transition-all">
+                    Create new account
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Below-Card Store Link on Desktop (>=768px) -->
+          <p class="hidden md:block text-center text-xs sm:text-sm text-gray-600 mt-6">
+            <a href="index.html" class="font-extrabold text-gray-900 hover:text-[#002FA7] hover:underline">Explore esnapkart.com Collections</a>
+            for fashion, bags &amp; minimalist homeware.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ==================== MOBILE APP BOTTOM-ANCHORED CREATE ACCOUNT CTA (<768px) ==================== -->
+      <div class="md:hidden w-full max-w-[420px] mx-auto pt-8 pb-2 safe-bottom">
+        <button 
+          type="button"
+          onclick="openSignupModal()"
+          class="w-full min-h-[48px] rounded-full bg-[#F2F3F5] hover:bg-[#EBF0FF] border border-gray-400/80 hover:border-[#002FA7] text-[#002FA7] text-sm font-extrabold tracking-wide transition-all">
+          Create new account
+        </button>
+        <p class="text-center text-[11px] font-semibold text-gray-400 mt-4 tracking-tight">
+          snapkart • Elevated Essentials &amp; Modern Lifestyle
+        </p>
+      </div>
+
+    </main>
+
+    <!-- ==================== CLEAN DESKTOP FOOTER (ZERO FACEBOOK/META BRANDING) ==================== -->
+    <footer class="hidden md:block bg-white border-t border-gray-200">
+      <div class="max-w-[1160px] mx-auto px-12 py-6 text-xs text-gray-500">
+        <!-- Language Switcher Row -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pb-3 border-b border-gray-200">
+          <button onclick="syncLanguage('English (US)')" class="font-bold text-[#002FA7]">English (US)</button>
+          <button onclick="syncLanguage('English (UK)')" class="hover:underline">English (UK)</button>
+          <button onclick="syncLanguage('नेपाली (Nepali)')" class="hover:underline">नेपाली</button>
+          <button onclick="syncLanguage('हिन्दी (Hindi)')" class="hover:underline">हिन्दी</button>
+          <button onclick="syncLanguage('Español')" class="hover:underline">Español</button>
+          <button onclick="syncLanguage('Français')" class="hover:underline">Français</button>
+          <button onclick="syncLanguage('Deutsch')" class="hover:underline">Deutsch</button>
+          <button onclick="syncLanguage('日本語')" class="hover:underline">日本語</button>
+        </div>
+
+        <!-- snapkart Store Links Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-3">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <a href="index.html" class="hover:text-[#002FA7] hover:underline">Home</a>
+            <a href="index.html#collections" class="hover:text-[#002FA7] hover:underline">Collections</a>
+            <a href="index.html#collections" class="hover:text-[#002FA7] hover:underline">Bags &amp; Accessories</a>
+            <a href="index.html#editors-picks" class="hover:text-[#002FA7] hover:underline">About</a>
+            <a href="index.html#footer" class="hover:text-[#002FA7] hover:underline">Contact</a>
+            <a href="#" onclick="openSignupModal(); return false;" class="hover:text-[#002FA7] hover:underline">Sign Up</a>
+            <a href="#" class="hover:text-[#002FA7] hover:underline">Privacy Policy</a>
+            <a href="#" class="hover:text-[#002FA7] hover:underline">Terms</a>
+          </div>
+          <p class="font-semibold text-gray-600">snapkart © 2026</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== CREATE NEW ACCOUNT MODAL ==================== -->
+  <div id="signupModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-3 xs:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl md:rounded-2xl max-w-[440px] w-full border-2 border-[#002FA7] shadow-2xl overflow-hidden my-auto">
+      
+      <!-- Modal Header with Enlarged Emblem (50px) & Unchanged Wordmark (37px) -->
+      <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-gray-200 flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 mb-2">
+            <svg class="w-[50px] h-[50px] shrink-0" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+              <g transform="rotate(-17 60 60)">
+                <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+              </g>
+            </svg>
+            <span class="text-[37px] font-extrabold tracking-[-0.04em] text-[#002FA7] leading-none lowercase select-none">esnapkart</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">Sign Up</h2>
+          <p class="text-xs sm:text-sm text-gray-500">It’s quick and easy to join esnapkart.</p>
+        </div>
+        <button onclick="closeSignupModal()" aria-label="Close modal" class="w-10 h-10 shrink-0 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-900 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form onsubmit="handleSignupSubmit(event)" class="p-5 sm:p-6 space-y-3.5">
+        <div class="grid grid-cols-1 xs:grid-cols-2 gap-3">
+          <input 
+            id="signupFirstName"
+            type="text" 
+            required 
+            placeholder="First name"
+            class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#F5F6F7] border border-gray-300 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:outline-none focus:border-[#002FA7]"
+          />
+          <input 
+            id="signupLastName"
+            type="text" 
+            required 
+            placeholder="Last name"
+            class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#F5F6F7] border border-gray-300 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:outline-none focus:border-[#002FA7]"
+          />
+        </div>
+
+        <input 
+          id="signupContact"
+          type="text" 
+          required 
+          placeholder="Mobile number or email"
+          class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#F5F6F7] border border-gray-300 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:outline-none focus:border-[#002FA7]"
+        />
+
+        <div class="relative">
+          <input 
+            id="signupPassword"
+            type="password" 
+            required 
+            minlength="6"
+            placeholder="New password (min. 6 characters)"
+            class="w-full min-h-[46px] pl-4 pr-11 py-2.5 rounded-xl bg-[#F5F6F7] border border-gray-300 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:outline-none focus:border-[#002FA7]"
+          />
+          <button 
+            type="button"
+            onclick="togglePasswordVisibility('signupPassword', 'signupEyeIcon')"
+            aria-label="Toggle new password visibility"
+            class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full text-gray-500 hover:text-[#002FA7] flex items-center justify-center">
+            <svg id="signupEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-gray-500 leading-relaxed pt-1">
+          By clicking Sign Up, you agree to esnapkart’s <span class="text-[#002FA7] font-semibold">Terms</span> and <span class="text-[#002FA7] font-semibold">Privacy Policy</span>. You may receive order updates via SMS or email.
+        </p>
+
+        <div class="pt-2 text-center">
+          <button 
+            type="submit"
+            class="w-full sm:w-56 min-h-[48px] rounded-full md:rounded-xl bg-[#002FA7] hover:bg-[#00227A] text-white text-sm font-extrabold uppercase tracking-wider shadow-md transition-all">
+            Sign Up
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FORGOT PASSWORD MODAL ==================== -->
+  <div id="forgotModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-3 xs:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl md:rounded-2xl max-w-[420px] w-full border-2 border-[#002FA7] shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-gray-200 flex items-center justify-between">
+        <h3 class="text-lg sm:text-xl font-extrabold text-gray-900">Find Your snapkart Account</h3>
+        <button onclick="closeForgotModal()" aria-label="Close modal" class="w-10 h-10 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <form onsubmit="handleForgotSubmit(event)" class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          Please enter your email address or mobile number to receive a 6-digit snapkart verification code.
+        </p>
+        <input 
+          id="forgotContact"
+          type="text" 
+          required 
+          placeholder="Email or mobile number"
+          class="w-full min-h-[48px] px-4 py-3 rounded-full md:rounded-xl bg-white border border-gray-300 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:border-[#002FA7] focus:ring-2 focus:ring-[#002FA7]/20"
+        />
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeForgotModal()" class="px-5 min-h-[44px] rounded-full md:rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-extrabold uppercase">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 min-h-[44px] rounded-full md:rounded-xl bg-[#002FA7] hover:bg-[#00227A] text-white text-xs font-extrabold uppercase tracking-wider">
+            Send Code
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-8 z-50 bg-gray-950 text-white px-5 py-3.5 rounded-full shadow-xl border-l-4 border-[#002FA7] text-xs font-bold flex items-center justify-center sm:justify-start gap-3 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-[#002FA7] shrink-0"></span>
+    <span id="toastMessage" class="truncate">Welcome to snapkart</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE AUTH SCRIPT ==================== -->
+  <script>
+    // Toggle password visibility for Login & Sign Up inputs
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+        `;
+      } else {
+        input.type = 'password';
+        icon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+        `;
+      }
+    }
+
+    // Handle Login Form Submission with validation & smooth loading state
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const errorBox = document.getElementById('loginErrorBox');
+      const btn = document.getElementById('loginSubmitBtn');
+      const btnText = document.getElementById('loginBtnText');
+
+      if (!identifier || !password) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+      btnText.textContent = 'Signing in to snapkart...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btnText.textContent = 'Log in';
+        showAuthenticatedState(identifier);
+      }, 650);
+    }
+
+    function showAuthenticatedState(userLabel) {
+      document.getElementById('loginFormCard').classList.add('hidden');
+      const loggedInPanel = document.getElementById('loggedInPanel');
+      loggedInPanel.classList.remove('hidden');
+      document.getElementById('welcomeUserHeading').textContent = `Welcome, ${userLabel}!`;
+      showToast(`Signed in to snapkart as ${userLabel}`);
+    }
+
+    function signOutUser() {
+      document.getElementById('loggedInPanel').classList.add('hidden');
+      document.getElementById('loginFormCard').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+      showToast('You have signed out of snapkart.');
+    }
+
+    // Create Account Modal Controls
+    function openSignupModal() {
+      const modal = document.getElementById('signupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSignupModal() {
+      const modal = document.getElementById('signupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const first = document.getElementById('signupFirstName').value.trim();
+      const last = document.getElementById('signupLastName').value.trim();
+      closeSignupModal();
+      showAuthenticatedState(`${first} ${last}`);
+    }
+
+    // Forgot Password Modal Controls
+    function openForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleForgotSubmit(e) {
+      e.preventDefault();
+      const contact = document.getElementById('forgotContact').value.trim();
+      closeForgotModal();
+      document.getElementById('forgotContact').value = '';
+      showToast(`snapkart reset code sent to ${contact}`);
+    }
+
+    function syncLanguage(lang) {
+      const select = document.getElementById('mobileLangSelect');
+      if (select) select.value = lang;
+      showToast(`Language set to ${lang}`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
