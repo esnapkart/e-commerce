@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Online shopping on esnapkart</title>
+  <!-- Google Fonts: Inter for the storefront & Plus Jakarta Sans exclusively for the snapkart wordmark -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            'xs': '360px',   // Standard 20:9 smartphones
+            'fold': '600px'  // Unfolded foldables & compact tablets
+          },
+          colors: {
+            royal: {
+              DEFAULT: '#002FA7',
+              dark: '#00227A',
+              light: '#EBF0FF',
+              subtle: '#F4F7FF'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Inter"', 'sans-serif']
+          },
+          maxWidth: {
+            '1920': '1920px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    @media (min-width: 1024px) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F5F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #002FA7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00227A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Exact Plus Jakarta Sans wordmark matching esnapkart logo */
+    .snapkart-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      text-transform: lowercase;
+    }
+
+    .snapkart-frame {
+      border-left: 4px solid #002FA7;
+      border-right: 4px solid #002FA7;
+    }
+    @media (min-width: 360px) and (max-width: 599px) {
+      .snapkart-frame {
+        border-left-width: 3px;
+        border-right-width: 3px;
+      }
+    }
+    @media (min-width: 600px) and (max-width: 1023px) {
+      .snapkart-frame {
+        border-left-width: 4px;
+        border-right-width: 4px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .snapkart-frame {
+        border-left-width: 6px;
+        border-right-width: 6px;
+      }
+    }
+
+    .safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .editorial-card img {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* ==================== CLASSIC ABOUT.HTML STYLES ==================== */
+    .about-page-root {
+      font-family: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+    }
+
+    /* Classic halftone/binary matrix pattern on left side of top blue banner */
+    .classic-matrix-bg {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 24, 92, 0.85) 0%, rgba(0, 47, 167, 0.2) 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+
+    /* Classic crisp 1px royal blue border */
+    .classic-border {
+      border: 1px solid #002FA7;
+    }
+
+    .classic-link {
+      color: #002FA7;
+      text-decoration: none;
+    }
+    .classic-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="bg-[#EEF0F4] text-[#111318] antialiased selection:bg-[#002FA7] selection:text-white">
+
+  <!-- ==================== VIEW 1: INDEX.HTML (MAIN STOREFRONT PAGE) ==================== -->
+  <div id="indexPageView" class="snapkart-frame w-full max-w-[1920px] mx-auto min-h-screen bg-white shadow-[0_20px_60px_rgba(0,47,167,0.08)] relative flex flex-col">
+
+    <!-- ==================== STICKY HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 safe-top">
+      <div class="max-w-[1680px] mx-auto px-3 xs:px-4 sm:px-8 md:px-12 lg:px-16 h-16 xs:h-20 lg:h-24 flex items-center justify-between gap-2 xs:gap-4">
+        
+        <!-- Brand Logo (2px spacing between 'e' badge and 'snapkart' wordmark) -->
+        <a href="index.html" onclick="navigateToPage(event, 'index')" class="flex items-center gap-[2px] group focus:outline-none shrink-0 min-h-[44px]" aria-label="esnapkart home">
+          <svg class="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+            <g transform="rotate(-17 60 60)">
+              <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+            </g>
+          </svg>
+          <span class="snapkart-wordmark text-[22px] xs:text-[25px] sm:text-[29px] lg:text-[32px] text-[#002FA7] select-none">
+            snapkart
+          </span>
+        </a>
+
+        <!-- Right Utility Actions (with About linked to about.html & Contact positioned beside Search) -->
+        <div class="flex items-center gap-1 xs:gap-2 sm:gap-3 lg:gap-4">
+          <nav class="hidden md:flex items-center gap-5 lg:gap-7 mr-1 lg:mr-2 text-[12px] lg:text-[13px] font-semibold tracking-[0.06em] text-gray-800 uppercase">
+            <a href="about.html" onclick="navigateToPage(event, 'about')" class="hover:text-[#002FA7] transition-colors">About</a>
+            <a href="#footer" class="hover:text-[#002FA7] transition-colors">Contact</a>
+          </nav>
+
+          <div id="searchBarContainer" class="hidden xl:flex items-center bg-[#F4F7FF] border border-[#002FA7]/20 rounded-full px-4 py-2 transition-all focus-within:border-[#002FA7] focus-within:ring-2 focus-within:ring-[#002FA7]/15">
+            <input 
+              id="searchInput"
+              type="text" 
+              placeholder="Search essentials..." 
+              oninput="handleSearch(this.value)"
+              class="bg-transparent text-sm text-gray-800 placeholder-gray-400 focus:outline-none w-44 2xl:w-52"
+            />
+          </div>
+
+          <button 
+            onclick="toggleSearchOverlay()" 
+            aria-label="Search store"
+            class="w-11 h-11 rounded-full bg-[#002FA7] hover:bg-[#00227A] text-white flex items-center justify-center shadow-sm transition-all active:scale-95 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+          </button>
+
+          <button 
+            onclick="toggleCartDrawer()" 
+            aria-label="Open shopping cart"
+            class="relative w-11 h-11 rounded-full hover:bg-gray-100 text-gray-800 flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+            </svg>
+            <span id="cartBadge" class="absolute top-0.5 right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-[#002FA7] text-white text-[10px] font-bold flex items-center justify-center">
+              2
+            </span>
+          </button>
+
+          <button 
+            onclick="showToast('esnapkart member account portal opened')"
+            aria-label="User account"
+            class="hidden xs:flex w-11 h-11 rounded-full hover:bg-gray-100 text-gray-800 items-center justify-center transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path stroke-linecap="round" d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6"></path>
+            </svg>
+          </button>
+
+          <button 
+            onclick="toggleMobileNav()" 
+            aria-label="Open navigation menu"
+            class="md:hidden w-11 h-11 rounded-full hover:bg-[#F4F7FF] text-[#002FA7] flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile/Tablet Inline Search Bar -->
+      <div id="mobileSearchRow" class="hidden xl:hidden px-3 xs:px-4 sm:px-8 pb-3 border-t border-gray-100 bg-white">
+        <div class="flex items-center bg-[#F4F7FF] border border-[#002FA7]/25 rounded-full px-4 py-2.5 mt-2.5">
+          <input 
+            id="mobileSearchInput"
+            type="text" 
+            placeholder="Search collections, bags, home objects..." 
+            oninput="handleSearch(this.value)"
+            class="bg-transparent text-sm text-gray-800 placeholder-gray-400 focus:outline-none w-full"
+          />
+          <button onclick="toggleSearchOverlay()" class="text-xs font-bold text-[#002FA7] pl-2 min-h-[32px]">Done</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== LARGE AUTO-SLIDING LANDSCAPE BANNER ==================== -->
+    <section aria-label="Featured Promotions" class="max-w-[1680px] w-full mx-auto px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16 pt-5 sm:pt-7">
+      <div id="landscapeBannerSlider" class="relative w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#140A08] shadow-[0_14px_40px_rgba(0,47,167,0.12)] group select-none">
+        
+        <!-- Sliding Track -->
+        <div id="landscapeBannerTrack" class="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+          
+          <!-- Slide 1: Wireless Audio Banner -->
+          <div class="w-full shrink-0 relative aspect-[16/8] sm:aspect-[21/8] lg:aspect-[24/8.5] max-h-[560px] bg-[#1A0B08] cursor-pointer"
+               onclick="openQuickView('boAt Airdopes True Wireless Audio', 1499, 'Audio & Tech', 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1800&q=85', 'Cut the Wires. Keep the Music. Powerful Sound and Total Freedom with low-latency wireless drivers and fast-charge pocket case.')">
+            <img 
+              src="1000021367.jpg" 
+              alt="Cut the Wires. Keep the Music. boAt Wireless Earbuds" 
+              onerror="this.src='https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1800&q=85'"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="hidden sm:flex absolute bottom-5 right-6 lg:bottom-8 lg:right-10 items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#002FA7] text-gray-950 hover:text-white text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all">
+              <span>Shop Audio Drop</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Slide 2: Complementary Lifestyle & Carry Banner -->
+          <div class="w-full shrink-0 relative aspect-[16/8] sm:aspect-[21/8] lg:aspect-[24/8.5] max-h-[560px] bg-[#0B1528] cursor-pointer"
+               onclick="openQuickView('Structured Noir Leather Tote Set', 1850, 'Bags & Accessories', 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1600&q=85', 'Architectural full-grain matte black leather tote paired with neutral calfskin accessories and signature royal blue lining.')">
+            <img 
+              src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1800&q=85" 
+              alt="Architectural Carry & Daily Essentials" 
+              onerror="this.src='https://placehold.co/1600x600/0B1528/FFFFFF?text=Architectural+Carry'"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-center">
+              <div class="px-6 sm:px-12 lg:px-16 max-w-2xl text-white">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#002FA7] text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest mb-2.5 sm:mb-3">
+                  esnapkart Capsule
+                </span>
+                <h2 class="text-xl xs:text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                  Architectural Carry.<br/>Built for Everyday.
+                </h2>
+                <p class="hidden xs:block text-white/80 text-xs sm:text-sm lg:text-base mt-2 sm:mt-3 max-w-md">
+                  Full-grain leather totes and modular tech pouches crafted with signature royal blue detailing.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Complementary Minimalist Timepieces & Objects Banner -->
+          <div class="w-full shrink-0 relative aspect-[16/8] sm:aspect-[21/8] lg:aspect-[24/8.5] max-h-[560px] bg-[#111318] cursor-pointer"
+               onclick="openQuickView('Bauhaus Silver Watch 38mm', 1650, 'Timepieces', 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=85', 'Sapphire crystal dial with brushed surgical steel case and calfskin strap.')">
+            <img 
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85" 
+              alt="Precision Timepieces & Studio Objects" 
+              onerror="this.src='https://placehold.co/1600x600/111318/FFFFFF?text=Pure+Form.+Timeless+Precision.'"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent flex items-center">
+              <div class="px-6 sm:px-12 lg:px-16 max-w-2xl text-white">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest mb-2.5 sm:mb-3">
+                  Studio Curation
+                </span>
+                <h2 class="text-xl xs:text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                  Pure Form.<br/>Timeless Precision.
+                </h2>
+                <p class="hidden xs:block text-white/80 text-xs sm:text-sm lg:text-base mt-2 sm:mt-3 max-w-md">
+                  Sapphire-crystal chronographs and minimalist objects designed for modern living.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Left / Right Slider Controls -->
+        <button 
+          onclick="moveLandscapeBanner(-1)" 
+          aria-label="Previous banner"
+          class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-[#002FA7] backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 z-10">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <button 
+          onclick="moveLandscapeBanner(1)" 
+          aria-label="Next banner"
+          class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-[#002FA7] backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 z-10">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <!-- Bottom Pagination Dots -->
+        <div id="landscapeBannerDots" class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/35 backdrop-blur-md px-3 py-1.5 rounded-full z-10">
+          <button onclick="goToLandscapeBanner(0)" aria-label="Slide 1" class="banner-dot w-7 h-2 rounded-full bg-white transition-all duration-300"></button>
+          <button onclick="goToLandscapeBanner(1)" aria-label="Slide 2" class="banner-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+          <button onclick="goToLandscapeBanner(2)" aria-label="Slide 3" class="banner-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== DARAZ-STYLE "JUST FOR YOU" PRODUCT FEED ==================== -->
+    <section id="collections" class="max-w-[1680px] w-full mx-auto px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16 pt-7 sm:pt-9 pb-6 sm:pb-9">
+      
+      <!-- Section Heading -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#002FA7]"></span>
+          <h2 class="text-base sm:text-xl font-extrabold tracking-[0.03em] text-gray-900 uppercase">
+            JUST FOR YOU
+          </h2>
+        </div>
+        <span id="justForYouStatus" class="text-xs font-semibold text-gray-500">
+          Showing 12 curated picks • Instant eSewa &amp; COD
+        </span>
+      </div>
+
+      <!-- Dense 6-Column Product Grid -->
+      <div id="justForYouGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Load More Button -->
+      <div id="loadMoreWrapper" class="mt-7 sm:mt-9 flex justify-center">
+        <button 
+          id="loadMoreBtn"
+          onclick="toggleLoadMoreProducts()"
+          class="min-h-[44px] px-10 sm:px-14 py-2.5 rounded-md border-[1.5px] border-[#002FA7] text-[#002FA7] hover:bg-[#002FA7] hover:text-white text-xs sm:text-[13px] font-extrabold tracking-[0.08em] uppercase transition-all shadow-2xs active:scale-95">
+          LOAD MORE
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== EDITOR'S PICKS / WINTER CURATION ==================== -->
+    <section id="editors-picks" class="max-w-[1680px] w-full mx-auto px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16 pt-8 sm:pt-12 pb-12 sm:pb-16">
+      
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-base sm:text-lg md:text-xl font-extrabold tracking-[0.04em] text-gray-900 uppercase">
+            EDITOR’S PICKS <span class="text-gray-400 font-semibold block xs:inline">/ WINTER CURATION</span>
+          </h2>
+        </div>
+
+        <button 
+          onclick="selectCategoryFilter('all'); document.getElementById('collections').scrollIntoView({behavior: 'smooth'})"
+          class="px-4 sm:px-5 py-2.5 min-h-[44px] rounded-full border-[1.5px] border-[#002FA7] text-[#002FA7] hover:bg-[#002FA7] hover:text-white text-[11px] sm:text-xs font-extrabold tracking-[0.06em] uppercase transition-all">
+          View All Products
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 fold:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+        
+        <div class="group bg-white rounded-[20px] sm:rounded-[22px] border border-gray-100 hover:border-[#002FA7]/40 p-3.5 sm:p-4 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 sm:h-64 rounded-[16px] overflow-hidden bg-[#F5F6F8] mb-3.5 sm:mb-4">
+              <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=85" 
+                   alt="Double-Faced Wool Overcoat" 
+                   onerror="this.src='https://placehold.co/500x500/F5F6F8/002FA7?text=Wool+Overcoat'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#002FA7] text-[10px] sm:text-[11px] font-extrabold uppercase">
+                Outerwear
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-gray-900">Double-Faced Wool Coat</h3>
+            <p class="text-xs text-gray-500 mt-1 line-clamp-2">Hand-finished Italian virgin wool overcoat in tailored relaxed proportions.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 sm:mt-5 pt-3 border-t border-gray-100">
+            <span class="text-sm sm:text-base font-extrabold text-gray-900">Rs. 1,950</span>
+            <button onclick="addToCart('Double-Faced Wool Coat', 1950, 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=85')"
+                    class="min-h-[40px] px-2 text-xs font-extrabold text-[#002FA7] hover:underline uppercase tracking-wider">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-[20px] sm:rounded-[22px] border border-gray-100 hover:border-[#002FA7]/40 p-3.5 sm:p-4 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 sm:h-64 rounded-[16px] overflow-hidden bg-[#F5F6F8] mb-3.5 sm:mb-4">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85" 
+                   alt="Chronograph Minimalist Watch" 
+                   onerror="this.src='https://placehold.co/500x500/F5F6F8/002FA7?text=Minimal+Watch'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#002FA7] text-[10px] sm:text-[11px] font-extrabold uppercase">
+                Timepieces
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-gray-900">Bauhaus Silver Watch 38mm</h3>
+            <p class="text-xs text-gray-500 mt-1 line-clamp-2">Sapphire crystal dial with brushed surgical steel case and calfskin strap.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 sm:mt-5 pt-3 border-t border-gray-100">
+            <span class="text-sm sm:text-base font-extrabold text-gray-900">Rs. 1,650</span>
+            <button onclick="addToCart('Bauhaus Silver Watch 38mm', 1650, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85')"
+                    class="min-h-[40px] px-2 text-xs font-extrabold text-[#002FA7] hover:underline uppercase tracking-wider">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-[20px] sm:rounded-[22px] border border-gray-100 hover:border-[#002FA7]/40 p-3.5 sm:p-4 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 sm:h-64 rounded-[16px] overflow-hidden bg-[#F5F6F8] mb-3.5 sm:mb-4">
+              <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=85" 
+                   alt="Sculptural Leather Heels" 
+                   onerror="this.src='https://placehold.co/500x500/F5F6F8/002FA7?text=Leather+Heels'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#002FA7] text-white text-[10px] sm:text-[11px] font-extrabold uppercase">
+                Royal Edit
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-gray-900">Cobalt Pointed Slingbacks</h3>
+            <p class="text-xs text-gray-500 mt-1 line-clamp-2">Architectural 55mm kitten heel crafted from supple Italian nappa leather.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 sm:mt-5 pt-3 border-t border-gray-100">
+            <span class="text-sm sm:text-base font-extrabold text-gray-900">Rs. 1,750</span>
+            <button onclick="addToCart('Cobalt Pointed Slingbacks', 1750, 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=85')"
+                    class="min-h-[40px] px-2 text-xs font-extrabold text-[#002FA7] hover:underline uppercase tracking-wider">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-[20px] sm:rounded-[22px] border border-gray-100 hover:border-[#002FA7]/40 p-3.5 sm:p-4 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 sm:h-64 rounded-[16px] overflow-hidden bg-[#F5F6F8] mb-3.5 sm:mb-4">
+              <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=85" 
+                   alt="Acetate Frame Sunglasses" 
+                   onerror="this.src='https://placehold.co/500x500/F5F6F8/002FA7?text=Sunglasses'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#002FA7] text-[10px] sm:text-[11px] font-extrabold uppercase">
+                Eyewear
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-gray-900">Atelier Acetate Sun Frames</h3>
+            <p class="text-xs text-gray-500 mt-1 line-clamp-2">Hand-polished Japanese cellulose acetate frames with UV400 polarized lenses.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 sm:mt-5 pt-3 border-t border-gray-100">
+            <span class="text-sm sm:text-base font-extrabold text-gray-900">Rs. 980</span>
+            <button onclick="addToCart('Atelier Acetate Sun Frames', 980, 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=85')"
+                    class="min-h-[40px] px-2 text-xs font-extrabold text-[#002FA7] hover:underline uppercase tracking-wider">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== ROYAL BLUE BRAND BANNER & NEWSLETTER ==================== -->
+    <section class="max-w-[1680px] w-full mx-auto px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16 pb-12 sm:pb-16">
+      <div class="rounded-[22px] sm:rounded-[28px] bg-[#002FA7] text-white p-6 xs:p-8 md:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 relative overflow-hidden">
+        <svg class="absolute -right-12 -bottom-16 w-64 sm:w-80 h-64 sm:h-80 opacity-10 pointer-events-none" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="56" stroke="white" stroke-width="6"/>
+          <g transform="rotate(-17 60 60)">
+            <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+          </g>
+        </svg>
+
+        <div class="max-w-xl relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3">
+            esnapkart Private Access
+          </span>
+          <h2 class="text-xl xs:text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+            Join the esnapkart Studio List for 15% off your first order.
+          </h2>
+          <p class="text-white/80 text-xs sm:text-sm md:text-base mt-2.5">
+            Receive early invitations to seasonal capsule drops, architectural homeware editions, and private archive sales.
+          </p>
+        </div>
+
+        <form onsubmit="handleNewsletterSubmit(event)" class="w-full max-w-md flex flex-col sm:flex-row gap-3 relative z-10">
+          <input 
+            id="newsletterEmail"
+            type="email" 
+            required 
+            placeholder="Enter your email address"
+            class="flex-1 min-h-[48px] px-5 py-3 rounded-full bg-white text-gray-900 placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-4 focus:ring-white/30"
+          />
+          <button 
+            type="submit"
+            class="min-h-[48px] px-7 py-3 rounded-full bg-gray-950 hover:bg-gray-900 text-white text-xs font-extrabold uppercase tracking-wider transition-all shrink-0">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SOLID BLACK FOOTER (ONLY FOOTER IS BLACK) ==================== -->
+    <footer id="footer" class="mt-auto bg-black text-white border-t border-white/15 safe-bottom">
+      
+      <!-- 1. Upper Footer Section (Pure Black Background) -->
+      <div class="bg-black">
+        <div class="max-w-[1680px] mx-auto px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-12 grid grid-cols-1 fold:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- Column 1: Customer Care -->
+          <div class="lg:col-span-3">
+            <h4 class="text-[15px] sm:text-base font-bold text-white mb-3.5">Customer Care</h4>
+            <ul class="space-y-2 text-xs sm:text-[13px] text-gray-300 font-medium">
+              <li><a href="#footer" onclick="showToast('Opening esnapkart Help Center')" class="hover:text-white hover:underline transition-colors">Help Center</a></li>
+              <li><a href="#footer" onclick="showToast('Viewing How to Buy guide')" class="hover:text-white hover:underline transition-colors">How to Buy</a></li>
+              <li><a href="#footer" onclick="showToast('Viewing Returns & Refunds policy')" class="hover:text-white hover:underline transition-colors">Returns &amp; Refunds</a></li>
+              <li><a href="#footer" onclick="showToast('Contacting esnapkart Concierge')" class="hover:text-white hover:underline transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 2: esnapkart (About esnapkart linked to about.html) -->
+          <div class="lg:col-span-4">
+            <h4 class="text-[19px] sm:text-[21px] font-extrabold tracking-tight text-white mb-3.5 lowercase">esnapkart</h4>
+            <ul class="space-y-1.5 text-xs sm:text-[13px] text-gray-300 font-medium">
+              <li><a href="about.html" onclick="navigateToPage(event, 'about')" class="hover:text-white hover:underline transition-colors">About esnapkart</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Careers</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">esnapkart Blog</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Terms &amp; Conditions</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Privacy Policy</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Digital Payments</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">esnapkart Customer University</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">esnapkart Affiliate Program</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Review &amp; Win</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Meet the winners</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">esnapkart University</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Sell on esnapkart</a></li>
+              <li><a href="#footer" class="hover:text-white hover:underline transition-colors">Code of Conduct</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Brand Logo + Happy Shopping + Google Play & AppGallery + Social/Gmail Icons Below -->
+          <div class="fold:col-span-2 lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-start lg:items-start xl:items-start justify-between lg:justify-end gap-5 sm:gap-6 pt-1">
+            
+            <!-- Brand Emblem (2px gap) + Happy Shopping / Download App -->
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-neutral-900 shadow-sm border border-white/15 flex items-center justify-center shrink-0">
+                <svg class="w-9 h-9" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+                  <g transform="rotate(-17 60 60)">
+                    <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <div class="inline-flex items-center gap-[2px] mb-0.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+                    <g transform="rotate(-17 60 60)">
+                      <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+                    </g>
+                  </svg>
+                  <span class="snapkart-wordmark text-[15px] text-white">snapkart</span>
+                </div>
+                <p class="text-sm font-bold text-white leading-tight">Happy Shopping</p>
+                <p class="text-xs font-semibold text-gray-400 leading-tight mt-0.5">Download App</p>
+              </div>
+            </div>
+
+            <!-- Store Badges + Social & Gmail Icons Downward of Google Play Store -->
+            <div class="flex flex-col gap-2.5 shrink-0">
+              <!-- Google Play Badge -->
+              <a href="#footer" onclick="event.preventDefault(); showToast('Redirecting to Google Play Store...')"
+                 class="inline-flex items-center gap-2.5 bg-neutral-900 hover:bg-neutral-800 text-white px-3.5 py-2 rounded-lg border border-white/20 shadow-xs transition-all min-w-[172px]">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                  <path fill="#34A853" d="M16 15.5l-3.1-3.1v-.2L16 9.1l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2-.1.1z"/>
+                  <path fill="#FBBC05" d="M16.1 15.4L12.9 12.2 3.6 21.5c.3.4.9.4 1.6 0l10.9-6.1z"/>
+                  <path fill="#EA4335" d="M16.1 9.2L5.2 3c-.7-.4-1.3-.3-1.6.1l9.3 9.3 3.2-3.2z"/>
+                </svg>
+                <div class="leading-none text-left">
+                  <span class="block text-[8px] uppercase tracking-wider text-gray-300 font-semibold">Android App on</span>
+                  <span class="block text-[13px] font-bold tracking-tight mt-0.5">Google Play</span>
+                </div>
+              </a>
+
+              <!-- Huawei AppGallery Badge -->
+              <a href="#footer" onclick="event.preventDefault(); showToast('Redirecting to Huawei AppGallery...')"
+                 class="inline-flex items-center gap-2.5 bg-neutral-900 hover:bg-neutral-800 text-white px-3.5 py-2 rounded-lg border border-white/20 shadow-xs transition-all min-w-[172px]">
+                <span class="w-5 h-5 rounded-md bg-[#C7112B] flex flex-col items-center justify-center shrink-0 text-white font-black text-[9px] leading-none">
+                  <span>H</span>
+                </span>
+                <div class="leading-none text-left">
+                  <span class="block text-[8px] uppercase tracking-wider text-gray-300 font-semibold">Explore it on</span>
+                  <span class="block text-[13px] font-bold tracking-tight mt-0.5">AppGallery</span>
+                </div>
+              </a>
+
+              <!-- Social & Gmail Icons Positioned Downward of Google Play Store -->
+              <div class="pt-1.5">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">Connect With Us</span>
+                <div class="flex items-center gap-2.5">
+                  
+                  <!-- Facebook Icon -->
+                  <a href="https://www.facebook.com/share/19qwewbcKd/" 
+                     target="_blank" 
+                     rel="noopener noreferrer"
+                     aria-label="esnapkart on Facebook"
+                     title="Facebook"
+                     class="w-10 h-10 rounded-full bg-neutral-900 hover:bg-[#1877F2] border border-white/20 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                    </svg>
+                  </a>
+
+                  <!-- Instagram Icon -->
+                  <a href="https://www.instagram.com" 
+                     target="_blank" 
+                     rel="noopener noreferrer"
+                     aria-label="esnapkart on Instagram"
+                     title="Instagram"
+                     class="w-10 h-10 rounded-full bg-neutral-900 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] border border-white/20 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </a>
+
+                  <!-- YouTube Icon -->
+                  <a href="https://www.youtube.com" 
+                     target="_blank" 
+                     rel="noopener noreferrer"
+                     aria-label="esnapkart on YouTube"
+                     title="YouTube"
+                     class="w-10 h-10 rounded-full bg-neutral-900 hover:bg-[#FF0000] border border-white/20 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </a>
+
+                  <!-- Gmail Icon -->
+                  <a href="mailto:info.esnapkart@gmail.com" 
+                     aria-label="Email esnapkart via Gmail"
+                     title="Gmail: info.esnapkart@gmail.com"
+                     class="w-10 h-10 rounded-full bg-neutral-900 hover:bg-[#EA4335] border border-white/20 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                    </svg>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. Middle Black Bar: Payment Methods (COD & eSewa ONLY) & Verified by (PCI DSS) -->
+      <div class="bg-black border-t border-white/15">
+        <div class="max-w-[1680px] mx-auto px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16 py-7 sm:py-8 grid grid-cols-1 fold:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          
+          <!-- Payment Methods: Cash on Delivery & eSewa Side-by-Side -->
+          <div class="lg:col-span-4">
+            <h4 class="text-sm sm:text-[15px] font-bold text-white mb-3.5">Payment Methods</h4>
+            <div class="flex flex-row flex-nowrap items-center gap-3">
+              
+              <!-- eSewa Digital Wallet Badge (Official Logo) -->
+              <div class="inline-flex items-center px-3 py-1.5 rounded-md border border-white/20 bg-white shadow-2xs shrink-0" title="eSewa Mobile Wallet">
+                <img 
+                  src="image_b3b668.png" 
+                  alt="eSewa Digital Wallet" 
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                  class="h-6 w-auto object-contain"
+                />
+                <span style="display:none;" class="inline-flex items-center gap-1 select-none" aria-label="eSewa">
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" fill="#56B947"/>
+                    <text x="27" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">e</text>
+                    <rect x="44" y="29" width="18" height="6" fill="#FFFFFF"/>
+                  </svg>
+                  <span class="font-serif text-[17px] font-medium tracking-tight text-[#1D2434] leading-none">
+                    Sewa<sup class="text-[7px] font-sans font-bold ml-0.5 text-[#1D2434]">TM</sup>
+                  </span>
+                </span>
+              </div>
+
+              <!-- Cash on Delivery (COD) Badge Beside eSewa -->
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/20 bg-neutral-900 shadow-2xs shrink-0" title="Cash on Delivery">
+                <svg class="w-5 h-5 text-[#4ADE80] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="6" width="20" height="12" rx="2"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <path d="M6 12h.01M18 12h.01"/>
+                </svg>
+                <div class="leading-none">
+                  <span class="block text-[9px] font-extrabold text-[#4ADE80] tracking-wider uppercase">Cash On</span>
+                  <span class="block text-[9px] font-extrabold text-white tracking-wider uppercase mt-0.5">Delivery</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Verified By: PCI DSS Compliant -->
+          <div class="lg:col-span-4">
+            <h4 class="text-sm sm:text-[15px] font-bold text-white mb-3.5">Verified by</h4>
+            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md border border-white/15 bg-neutral-900 shadow-2xs">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                <path d="M16 3L5 7.5V15.5C5 22.4 9.7 28.7 16 30.5C22.3 28.7 27 22.4 27 15.5V7.5L16 3Z" fill="#002FA7"/>
+                <path d="M11.5 16.2L14.5 19.2L21 12.7" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="leading-none">
+                <span class="block text-xs font-black tracking-tight text-white">PCI <span class="text-[#4ADE80]">DSS</span></span>
+                <span class="block text-[8px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Compliant</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Tagline Summary -->
+          <div class="fold:col-span-2 lg:col-span-4 lg:text-right">
+            <div class="inline-flex items-center gap-[2px] mb-1.5">
+              <svg class="w-5 h-5 shrink-0" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+                <g transform="rotate(-17 60 60)">
+                  <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+                </g>
+              </svg>
+              <span class="snapkart-wordmark text-[19px] text-white">snapkart</span>
+            </div>
+            <p class="text-xs text-gray-400 max-w-sm lg:ml-auto leading-relaxed">
+              Experience hassle-free online shopping in Nepal with esnapkart — instant eSewa checkout and reliable Cash on Delivery nationwide.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. Bottom Black Copyright Bar -->
+      <div class="bg-black border-t border-white/15 py-4 px-3.5 xs:px-5 sm:px-8 md:px-12 lg:px-16">
+        <div class="max-w-[1680px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-gray-400">
+          <p>© 2026 esnapkart Inc. All rights reserved.</p>
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <span class="inline-flex items-center gap-1.5 text-white font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#002FA7]"></span>
+              eSewa &amp; Cash on Delivery Enabled
+            </span>
+            <a href="#footer" class="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#footer" class="hover:text-white transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- ==================== VIEW 2: ABOUT.HTML ([ ABOUT ESNAPKART ]) ==================== -->
+  <div id="aboutPageView" class="about-page-root hidden min-h-screen bg-white">
+    <!-- Main Centered Classic Directory Container -->
+    <div class="w-full max-w-[880px] mx-auto px-2 sm:px-4 pt-3 pb-12">
+
+      <!-- ==================== TOP CLASSIC ROYAL BLUE HEADER BANNER ==================== -->
+      <header class="w-full bg-[#002FA7] border border-[#001D6E] text-white overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-stretch justify-between min-h-[72px]">
+          
+          <!-- Left Decorative Halftone Matrix + Subtle Watermark -->
+          <div class="classic-matrix-bg hidden sm:flex items-center px-4 w-[240px] md:w-[300px] relative overflow-hidden select-none border-r border-[#1F4BC2]">
+            <div class="text-[9px] font-mono leading-[1.15] tracking-widest text-white/30 break-all">
+              01100101 01110011 01101110 01100001 01110000 01101011 01100001 01110010 01110100
+              10110100 01001110 11010010 00101101 10011010 01110101 11100101 00111001 10101100
+            </div>
+            <!-- Subtle esnapkart Emblem Watermark -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+              <svg class="w-16 h-16" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="54" stroke="white" stroke-width="5"/>
+                <g transform="rotate(-17 60 60)">
+                  <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right [ esnapkart ] Logo Only (links back to index.html) -->
+          <div class="flex-1 flex items-center justify-center sm:justify-end px-5 py-3">
+            <a href="index.html" onclick="navigateToPage(event, 'index')" class="inline-flex items-center gap-1.5 text-white hover:opacity-95 focus:outline-none" aria-label="esnapkart home">
+              <span class="text-2xl sm:text-[28px] font-light tracking-tight text-white/90">[</span>
+              <span class="inline-flex items-center gap-[2px]">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="56" fill="white"/>
+                  <g transform="rotate(-17 60 60)">
+                    <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="#002FA7"/>
+                  </g>
+                </svg>
+                <span class="snapkart-wordmark text-[24px] sm:text-[30px] text-white">snapkart</span>
+              </span>
+              <span class="text-2xl sm:text-[28px] font-light tracking-tight text-white/90">]</span>
+            </a>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- ==================== FULL-WIDTH MAIN CLASSIC BORDERED FRAME ==================== -->
+      <main class="mt-2.5 w-full classic-border bg-white">
+        
+        <!-- Top Royal Blue Title Bar -->
+        <div class="bg-[#002FA7] text-white px-3.5 py-1.5 text-[12px] font-bold tracking-wide flex items-center justify-between">
+          <span>Welcome to esnapkart!</span>
+          <a href="index.html" onclick="navigateToPage(event, 'index')" class="text-white/90 hover:text-white hover:underline text-[11px] font-normal">
+            ← Back to Home (index.html)
+          </a>
+        </div>
+
+        <!-- Main Inner Content Padding -->
+        <div class="px-4 sm:px-10 md:px-14 py-7 sm:py-10">
+          
+          <!-- Large Bold Centered Page Heading -->
+          <h1 class="text-center text-xl sm:text-[25px] font-bold text-[#111111] tracking-tight mb-7 sm:mb-9">
+            [ About esnapkart ]
+          </h1>
+
+          <!-- Inner Box 1: The Project -->
+          <section id="project-box" class="classic-border mb-6 sm:mb-8">
+            <div class="bg-[#002FA7] text-white px-3 py-1 text-[11px] sm:text-[12px] font-bold">
+              The Project
+            </div>
+            <div class="px-4 sm:px-8 py-6 sm:py-7 text-center bg-white">
+              <p class="text-[12px] sm:text-[13px] text-[#1A1A1A] leading-[1.65] max-w-[560px] mx-auto">
+                esnapkart is an online marketplace that connects shoppers across Nepal with curated everyday essentials, modern lifestyle goods, and seamless eSewa &amp; Cash on Delivery checkout.
+              </p>
+            </div>
+          </section>
+
+          <!-- Inner Box 2: The People -->
+          <section id="people-box" class="classic-border">
+            <div class="bg-[#002FA7] text-white px-3 py-1 text-[11px] sm:text-[12px] font-bold">
+              The People
+            </div>
+            <div class="px-4 sm:px-8 py-7 sm:py-8 bg-white">
+              <div class="max-w-[460px] mx-auto space-y-3.5 text-[12px] sm:text-[13px]">
+                
+                <!-- Founder & CEO Row -->
+                <div class="grid grid-cols-1 xs:grid-cols-2 gap-1 xs:gap-5 items-baseline text-center xs:text-left">
+                  <div class="xs:text-right font-bold">
+                    <a href="#people-box" onclick="event.preventDefault(); showFounderNote('ANJAL RAJBANSHI — Founder & CEO of esnapkart')" class="classic-link uppercase tracking-wide">
+                      ANJAL RAJBANSHI
+                    </a>
+                  </div>
+                  <div class="text-[#1A1A1A] font-medium">
+                    Founder &amp; CEO
+                  </div>
+                </div>
+
+                <!-- Co-Founder & CFO Row -->
+                <div class="grid grid-cols-1 xs:grid-cols-2 gap-1 xs:gap-5 items-baseline text-center xs:text-left">
+                  <div class="xs:text-right font-bold">
+                    <a href="#people-box" onclick="event.preventDefault(); showFounderNote('BIKASH RAJBANSHI — Co-Founder & CFO of esnapkart')" class="classic-link uppercase tracking-wide">
+                      BIKASH RAJBANSHI
+                    </a>
+                  </div>
+                  <div class="text-[#1A1A1A] font-medium">
+                    Co-Founder &amp; CFO
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Subtle leadership note when clicking a founder name -->
+              <p id="founderStatusNote" class="hidden mt-4 text-center text-[11px] text-[#002FA7] font-medium"></p>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE HAMBURGER NAVIGATION DRAWER ==================== -->
+  <div id="mobileNavOverlay" onclick="toggleMobileNav()" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="mobileNavDrawer" class="fixed top-0 left-0 h-full w-[86%] max-w-xs bg-white border-r-4 border-[#002FA7] shadow-2xl z-50 -translate-x-full transition-transform duration-300 flex flex-col safe-top safe-bottom">
+    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+      <a href="index.html" onclick="toggleMobileNav(); navigateToPage(event, 'index')" class="flex items-center gap-[2px]">
+        <svg class="w-8 h-8 shrink-0" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="56" fill="#002FA7"/>
+          <g transform="rotate(-17 60 60)">
+            <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+          </g>
+        </svg>
+        <span class="snapkart-wordmark text-[24px] text-[#002FA7]">snapkart</span>
+      </a>
+      <button onclick="toggleMobileNav()" aria-label="Close menu" class="w-11 h-11 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600 font-bold">✕</button>
+    </div>
+
+    <nav class="flex-1 p-5 flex flex-col gap-2 text-sm font-extrabold tracking-[0.06em] uppercase text-gray-800">
+      <a href="about.html" onclick="toggleMobileNav(); navigateToPage(event, 'about')" class="px-4 py-3.5 rounded-2xl hover:bg-gray-50 text-gray-800 flex items-center justify-between">
+        <span>About</span>
+        <span>→</span>
+      </a>
+      <a href="#footer" onclick="toggleMobileNav()" class="px-4 py-3.5 rounded-2xl hover:bg-gray-50 text-gray-800 flex items-center justify-between">
+        <span>Contact</span>
+        <span>→</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-100 space-y-2.5">
+      <button onclick="toggleMobileNav(); toggleSearchOverlay()" class="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#F4F7FF] text-[#002FA7] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+        Search Storefront
+      </button>
+      <button onclick="toggleMobileNav(); showToast('esnapkart member account portal opened')" class="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#002FA7] text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+        Member Account
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== INTERACTIVE SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cartDrawerOverlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:max-w-md bg-white border-l-4 border-[#002FA7] shadow-2xl z-50 translate-x-full transition-transform duration-300 flex flex-col safe-top safe-bottom">
+    <div class="p-4 sm:p-6 border-b border-gray-100 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#002FA7]"></span>
+        <h3 class="text-base sm:text-lg font-extrabold text-gray-900">Your esnapkart Bag</h3>
+      </div>
+      <button onclick="toggleCartDrawer()" class="w-11 h-11 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="p-4 sm:p-6 border-t border-gray-100 bg-gray-50">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-gray-600 mb-2">
+        <span>Express Shipping</span>
+        <span class="text-[#002FA7] font-bold">FREE</span>
+      </div>
+      <div class="flex items-center justify-between text-base sm:text-lg font-extrabold text-gray-900 mb-4 sm:mb-5">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">Rs. 1,640</span>
+      </div>
+      <button onclick="toggleCartDrawer(); showToast('Proceeding to esnapkart Express Checkout')" class="w-full min-h-[48px] py-3.5 rounded-full bg-[#002FA7] hover:bg-[#00227A] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-md transition-all flex items-center justify-center">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== QUICK VIEW PRODUCT MODAL ==================== -->
+  <div id="quickViewModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-[24px] sm:rounded-[28px] max-w-2xl w-full overflow-hidden border-2 border-[#002FA7] shadow-2xl grid grid-cols-1 md:grid-cols-2 relative my-auto">
+      <button onclick="closeQuickView()" class="absolute top-3 right-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-[#002FA7] hover:text-white text-gray-800 flex items-center justify-center font-bold shadow-sm z-10 transition-colors">
+        ✕
+      </button>
+      <div class="bg-[#F5F6F8] h-56 xs:h-64 md:h-auto">
+        <img id="qvImg" src="" alt="Product Preview" class="w-full h-full object-cover"/>
+      </div>
+      <div class="p-5 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span id="qvCategory" class="inline-block px-3 py-1 rounded-full bg-[#EBF0FF] text-[#002FA7] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider mb-2.5">
+            Collection
+          </span>
+          <h3 id="qvTitle" class="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight">Product Title</h3>
+          <p id="qvPrice" class="text-lg sm:text-xl font-extrabold text-[#002FA7] mt-2">Rs. 750</p>
+          <p id="qvDesc" class="text-xs sm:text-sm text-gray-500 mt-3 leading-relaxed">Product details.</p>
+        </div>
+        <button id="qvAddBtn" class="mt-5 sm:mt-6 w-full min-h-[48px] py-3.5 rounded-full bg-[#002FA7] hover:bg-[#00227A] text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-8 z-50 bg-gray-950 text-white px-5 py-3.5 rounded-full shadow-xl border-l-4 border-[#002FA7] text-xs font-bold flex items-center justify-center sm:justify-start gap-3 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-[#002FA7] shrink-0"></span>
+    <span id="toastMessage" class="truncate">Added to esnapkart bag</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE STOREFRONT & PAGE NAVIGATION SCRIPT ==================== -->
+  <script>
+    // ==================== SEAMLESS PAGE SWITCHING (INDEX.HTML <-> ABOUT.HTML) ====================
+    function navigateToPage(event, targetPage) {
+      if (event) {
+        event.preventDefault();
+      }
+      const indexView = document.getElementById('indexPageView');
+      const aboutView = document.getElementById('aboutPageView');
+
+      if (targetPage === 'about') {
+        indexView.classList.add('hidden');
+        aboutView.classList.remove('hidden');
+        document.body.classList.remove('bg-[#EEF0F4]');
+        document.body.classList.add('bg-white');
+        document.title = '[ About esnapkart ] — Welcome to esnapkart!';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        aboutView.classList.add('hidden');
+        indexView.classList.remove('hidden');
+        document.body.classList.remove('bg-white');
+        document.body.classList.add('bg-[#EEF0F4]');
+        document.title = 'esnapkart — Elevated Essentials & Modern Lifestyle';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    // Show subtle leadership note on click in about.html
+    function showFounderNote(text) {
+      const note = document.getElementById('founderStatusNote');
+      if (!note) return;
+      note.textContent = text;
+      note.classList.remove('hidden');
+    }
+
+    // ==================== AUTO-SLIDING LANDSCAPE BANNER LOGIC ====================
+    let currentLandscapeIdx = 0;
+    const totalLandscapeSlides = 3;
+    let landscapeAutoInterval = null;
+
+    function updateLandscapeBanner() {
+      const track = document.getElementById('landscapeBannerTrack');
+      const dots = document.querySelectorAll('#landscapeBannerDots .banner-dot');
+      if (!track) return;
+
+      track.style.transform = `translateX(-${currentLandscapeIdx * 100}%)`;
+
+      dots.forEach((dot, idx) => {
+        if (idx === currentLandscapeIdx) {
+          dot.classList.remove('w-2', 'bg-white/45');
+          dot.classList.add('w-7', 'bg-white');
+        } else {
+          dot.classList.remove('w-7', 'bg-white');
+          dot.classList.add('w-2', 'bg-white/45');
+        }
+      });
+    }
+
+    function moveLandscapeBanner(direction) {
+      currentLandscapeIdx = (currentLandscapeIdx + direction + totalLandscapeSlides) % totalLandscapeSlides;
+      updateLandscapeBanner();
+      resetLandscapeAutoPlay();
+    }
+
+    function goToLandscapeBanner(index) {
+      currentLandscapeIdx = index;
+      updateLandscapeBanner();
+      resetLandscapeAutoPlay();
+    }
+
+    function startLandscapeAutoPlay() {
+      stopLandscapeAutoPlay();
+      landscapeAutoInterval = setInterval(() => {
+        currentLandscapeIdx = (currentLandscapeIdx + 1) % totalLandscapeSlides;
+        updateLandscapeBanner();
+      }, 4500);
+    }
+
+    function stopLandscapeAutoPlay() {
+      if (landscapeAutoInterval) {
+        clearInterval(landscapeAutoInterval);
+        landscapeAutoInterval = null;
+      }
+    }
+
+    function resetLandscapeAutoPlay() {
+      startLandscapeAutoPlay();
+    }
+
+    function initLandscapeBanner() {
+      const slider = document.getElementById('landscapeBannerSlider');
+      if (!slider) return;
+
+      slider.addEventListener('mouseenter', stopLandscapeAutoPlay);
+      slider.addEventListener('mouseleave', startLandscapeAutoPlay);
+
+      let touchStartX = 0;
+      slider.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopLandscapeAutoPlay();
+      }, { passive: true });
+
+      slider.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+          moveLandscapeBanner(diff > 0 ? 1 : -1);
+        } else {
+          startLandscapeAutoPlay();
+        }
+      }, { passive: true });
+
+      startLandscapeAutoPlay();
+    }
+
+    // ==================== DARAZ-STYLE "JUST FOR YOU" CATALOG & STOREFRONT LOGIC ====================
+    function formatRs(amount) {
+      return `Rs. ${Number(amount).toLocaleString('en-IN')}`;
+    }
+
+    const justForYouProducts = [
+      {
+        id: 'jfy-01',
+        category: 'Home & Kitchen',
+        title: 'ACS Magnetic Water Stand',
+        price: 800,
+        discount: '',
+        rating: 4.8,
+        reviews: 34,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80',
+        description: 'Magnetic water structuring stand designed for ceramic and glass pitchers for daily household hydration.'
+      },
+      {
+        id: 'jfy-02',
+        category: 'Winter Apparel',
+        title: "Women's Stretch Cloth Lined Thermal Set In Skin Tone",
+        price: 1220,
+        discount: '-21%',
+        rating: 4.9,
+        reviews: 4,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80',
+        description: 'Ultra-soft fleece-lined four-way stretch thermal innerwear top and bottom set for winter warmth.'
+      },
+      {
+        id: 'jfy-03',
+        category: 'Footwear',
+        title: 'Ankle Boots Fashion and Comfortable Martin Black Boots',
+        price: 1690,
+        discount: '-43%',
+        rating: 4.8,
+        reviews: 6,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=500&q=80',
+        description: 'Dual-buckle matte black lace-up Martin ankle boots with cushioned lug sole for all-day comfort.'
+      },
+      {
+        id: 'jfy-04',
+        category: 'Beauty & Wellness',
+        title: 'ACS Acupressure Face Roller - Magnetic Therapy Massager',
+        price: 412,
+        discount: '-8%',
+        rating: 4.7,
+        reviews: 19,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80',
+        description: 'Dual-ended magnetic acupressure facial and point massager roller for circulation and relaxation.'
+      },
+      {
+        id: 'jfy-05',
+        category: 'Wearable Accessories',
+        title: 'Smart Watch Straps For T800 Ultra Bands Silicone Ocean Loop',
+        price: 67,
+        discount: '-37%',
+        rating: 4.8,
+        reviews: 4,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80',
+        description: 'Durable corrugated fluoroelastomer sport replacement strap compatible with 44mm/45mm/49mm T800 Ultra watches.'
+      },
+      {
+        id: 'jfy-06',
+        category: 'Mobile Accessories',
+        title: 'R1 Adjustable 3 In 1 Multifunctional Selfie Stick Tripod',
+        price: 295,
+        discount: '-47%',
+        rating: 4.9,
+        reviews: 10,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=500&q=80',
+        description: 'Extendable stainless-steel selfie stick with integrated foldable tripod legs and detachable Bluetooth shutter remote.'
+      },
+      {
+        id: 'jfy-07',
+        category: "Men's Fashion",
+        title: "Men's Everyday Stylish Contrast Trim T-Shirt",
+        price: 308,
+        discount: '-69%',
+        rating: 4.7,
+        reviews: 20,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80',
+        description: 'Breathable combed cotton casual crew-neck t-shirt with crisp white sleeve and hem contrast trim.'
+      },
+      {
+        id: 'jfy-08',
+        category: 'Health & Care',
+        title: 'Hot Water Rubber Bag 35Cm X 20Cm Leakproof Winter Warmer',
+        price: 277,
+        discount: '-21%',
+        rating: 4.8,
+        reviews: 7,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80',
+        description: 'Ribbed thick natural rubber hot water bottle with secure screw stopper for pain relief and bed warming.'
+      },
+      {
+        id: 'jfy-09',
+        category: 'Gaming & PC',
+        title: 'Computer Gaming Keyboard and Mouse Backlit RGB Combo',
+        price: 1175,
+        discount: '-24%',
+        rating: 4.9,
+        reviews: 369,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=80',
+        description: 'Rainbow LED backlit tactile gaming keyboard paired with ergonomic 3200 DPI optical gaming mouse.'
+      },
+      {
+        id: 'jfy-10',
+        category: 'Fitness & Gym',
+        title: 'Hand Grip Multicolor / Metal Spring Forearm Exerciser',
+        price: 47,
+        discount: '-80%',
+        rating: 4.9,
+        reviews: 313,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=500&q=80',
+        description: 'Heavy-duty steel torsion spring hand gripper with non-slip foam handles for wrist and forearm strength.'
+      },
+      {
+        id: 'jfy-11',
+        category: 'Sportswear',
+        title: 'Black Full Sleeves Fitting Compression Shirt For Men',
+        price: 311,
+        discount: '-77%',
+        rating: 4.8,
+        reviews: 40,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=500&q=80',
+        description: 'Moisture-wicking quick-dry athletic base layer compression top engineered for gym, running, and training.'
+      },
+      {
+        id: 'jfy-12',
+        category: 'Orthopedic Care',
+        title: 'Flamingo Spoon Splint Ergonomic Wrist & Forearm Support',
+        price: 800,
+        discount: '',
+        rating: 4.8,
+        reviews: 28,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=500&q=80',
+        description: 'Anatomically contoured aluminum spoon splint with breathable hook-and-loop straps for wrist immobilization.'
+      },
+      {
+        id: 'jfy-13',
+        category: 'Mobile Accessories',
+        title: 'Armor Kickstand Shockproof Back Cover Case with Ring Holder',
+        price: 499,
+        discount: '-28%',
+        rating: 4.8,
+        reviews: 142,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=500&q=80',
+        description: 'Dual-layer rugged protective case with 360-degree rotating metal ring kickstand and magnetic car mount plate.'
+      },
+      {
+        id: 'jfy-14',
+        category: 'Kitchen Appliances',
+        title: 'Rapid Electric 7-Egg Boiler & Steam Cooker with Auto Shut-Off',
+        price: 920,
+        discount: '-31%',
+        rating: 4.6,
+        reviews: 67,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=500&q=80',
+        description: 'Compact stainless-steel heating plate steamer for soft, medium, or hard-boiled eggs in under 8 minutes.'
+      },
+      {
+        id: 'jfy-15',
+        category: 'Portable Audio',
+        title: 'Mini Boost 4 Portable Wireless Bluetooth Metal Speaker with Strap',
+        price: 650,
+        discount: '-22%',
+        rating: 4.7,
+        reviews: 124,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80',
+        description: 'Pocket-sized anodized alloy wireless speaker delivering punchy bass and 6-hour continuous playtime.'
+      },
+      {
+        id: 'jfy-16',
+        category: 'Beauty & Grooming',
+        title: 'USB Rechargeable 2-in-1 Precision Eyebrow & Facial Trimmer',
+        price: 480,
+        discount: '-41%',
+        rating: 4.9,
+        reviews: 1585,
+        mall: false,
+        image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80',
+        description: 'Hypoallergenic 18K gold-plated floating head trimmer with built-in LED light for painless touch-ups.'
+      },
+      {
+        id: 'jfy-17',
+        category: 'Grooming Kits',
+        title: '19-in-1 Stainless Steel Manicure & Pedicure Grooming Case Set',
+        price: 540,
+        discount: '-58%',
+        rating: 4.8,
+        reviews: 412,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=500&q=80',
+        description: 'Complete carbon-steel nail care, cuticle, and facial grooming toolkit housed in a faux-leather travel case.'
+      },
+      {
+        id: 'jfy-18',
+        category: 'Audio & Tech',
+        title: 'boAt Airdopes True Wireless Earbuds with Fast-Charge Case',
+        price: 1499,
+        discount: '-40%',
+        rating: 4.9,
+        reviews: 530,
+        mall: true,
+        image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80',
+        description: 'Low-latency wireless drivers with environmental noise cancellation and 30-hour total playback.'
+      }
+    ];
+
+    let visibleProductCount = 12;
+    let currentSearchQuery = '';
+
+    function renderJustForYou(productsList) {
+      const grid = document.getElementById('justForYouGrid');
+      const statusEl = document.getElementById('justForYouStatus');
+      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (!grid) return;
+
+      const isSearching = currentSearchQuery.trim().length > 0;
+      const itemsToShow = isSearching ? productsList : productsList.slice(0, visibleProductCount);
+
+      if (itemsToShow.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-[#F8FAFC] rounded-2xl border border-gray-200/80">
+            <p class="text-sm font-bold text-gray-700">No matching products found for "${currentSearchQuery}".</p>
+            <button onclick="document.getElementById('searchInput').value=''; document.getElementById('mobileSearchInput').value=''; handleSearch('');" class="mt-3 px-5 py-2 rounded-full bg-[#002FA7] text-white text-xs font-bold uppercase tracking-wider">
+              Reset Search
+            </button>
+          </div>
+        `;
+        if (loadMoreWrapper) loadMoreWrapper.classList.add('hidden');
+        if (statusEl) statusEl.textContent = '0 results found';
+        return;
+      }
+
+      grid.innerHTML = itemsToShow.map((item) => `
+        <article class="bg-white rounded-lg border border-gray-200/85 hover:border-[#002FA7]/45 hover:shadow-[0_8px_24px_rgba(0,47,167,0.10)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+          <div onclick="openQuickView('${item.title.replace(/'/g, "\\'")}', ${item.price}, '${item.category.replace(/'/g, "\\'")}', '${item.image}', '${item.description.replace(/'/g, "\\'")}')" class="cursor-pointer">
+            <!-- Square Product Thumbnail -->
+            <div class="relative aspect-square w-full bg-[#F8F9FB] overflow-hidden">
+              <img 
+                src="${item.image}" 
+                alt="${item.title}" 
+                onerror="this.src='https://placehold.co/400x400/F8F9FB/002FA7?text=esnapkart'"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+              />
+              ${item.mall ? `
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-[#002FA7] text-white text-[9px] font-extrabold tracking-wider uppercase shadow-2xs">
+                  eMall
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-2.5 sm:p-3 pb-1.5">
+              <h3 class="text-xs sm:text-[13px] font-medium text-gray-800 leading-[1.35] line-clamp-2 min-h-[2.7em] group-hover:text-[#002FA7] transition-colors">
+                ${item.title}
+              </h3>
+
+              <!-- Price + Discount Row -->
+              <div class="mt-2 flex items-baseline gap-1.5 flex-wrap">
+                <span class="text-sm sm:text-[16px] font-extrabold text-[#002FA7] tracking-tight">
+                  ${formatRs(item.price)}
+                </span>
+                ${item.discount ? `
+                  <span class="text-[11px] font-semibold text-gray-400">
+                    ${item.discount}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Star Rating + Quick Add Footer -->
+          <div class="px-2.5 sm:px-3 pb-2.5 pt-1 flex items-center justify-between gap-1">
+            <div class="flex items-center gap-0.5 text-[11px] text-amber-400 shrink-0" aria-label="${item.rating} out of 5 stars">
+              <span>★★★★★</span>
+              <span class="text-gray-400 text-[10px] font-medium ml-0.5">(${item.reviews})</span>
+            </div>
+            <button 
+              onclick="addToCart('${item.title.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')"
+              aria-label="Add ${item.title} to cart"
+              class="px-2 py-1 rounded bg-[#EBF0FF] hover:bg-[#002FA7] text-[#002FA7] hover:text-white text-[10px] font-extrabold uppercase tracking-wider transition-colors shrink-0">
+              + Cart
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      if (statusEl) {
+        statusEl.textContent = isSearching
+          ? `Found ${itemsToShow.length} matching items`
+          : `Showing ${itemsToShow.length} of ${justForYouProducts.length} picks • Instant eSewa & COD`;
+      }
+
+      if (loadMoreWrapper && loadMoreBtn) {
+        if (isSearching) {
+          loadMoreWrapper.classList.add('hidden');
+        } else {
+          loadMoreWrapper.classList.remove('hidden');
+          loadMoreBtn.textContent = visibleProductCount >= justForYouProducts.length ? 'SHOW LESS' : 'LOAD MORE';
+        }
+      }
+    }
+
+    function toggleLoadMoreProducts() {
+      if (visibleProductCount >= justForYouProducts.length) {
+        visibleProductCount = 12;
+        renderJustForYou(justForYouProducts);
+        document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        visibleProductCount = justForYouProducts.length;
+        renderJustForYou(justForYouProducts);
+        showToast('Loaded all 18 Just For You products');
+      }
+    }
+
+    let cart = [
+      {
+        title: 'Minimalist Frosted Glass Soy & Cedarwood Aromatherapy Candle',
+        price: 750,
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        title: 'Cognac Saddle Crossbody & Top-Handle Vegan Leather Bag',
+        price: 890,
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=300&q=80'
+      }
+    ];
+
+    function selectCategoryFilter(cat) {
+      if (cat === 'all') {
+        currentSearchQuery = '';
+        renderJustForYou(justForYouProducts);
+        showToast('Showing all Just For You essentials');
+        return;
+      }
+      const filtered = justForYouProducts.filter(i => i.category.toLowerCase().includes(cat.toLowerCase()));
+      renderJustForYou(filtered.length > 0 ? filtered : justForYouProducts);
+      showToast(`Filtered by ${cat.toUpperCase()}`);
+    }
+
+    function handleSearch(query) {
+      currentSearchQuery = query;
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        renderJustForYou(justForYouProducts);
+        return;
+      }
+      const matches = justForYouProducts.filter(
+        i => i.title.toLowerCase().includes(q) || i.category.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
+      );
+      renderJustForYou(matches);
+    }
+
+    function toggleSearchOverlay() {
+      if (window.innerWidth >= 1280) {
+        document.getElementById('searchInput').focus();
+        return;
+      }
+      const mobileRow = document.getElementById('mobileSearchRow');
+      const mobileInput = document.getElementById('mobileSearchInput');
+      mobileRow.classList.toggle('hidden');
+      if (!mobileRow.classList.contains('hidden')) {
+        mobileInput.focus();
+      }
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const overlay = document.getElementById('mobileNavOverlay');
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartBadge');
+      const subtotalEl = document.getElementById('cartSubtotal');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = formatRs(subtotal);
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-16 text-gray-400 text-sm">Your esnapkart bag is currently empty.</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-3.5 bg-[#F8F9FB] p-3.5 rounded-2xl border border-gray-100">
+          <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover bg-white shrink-0"/>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-extrabold text-gray-900 truncate">${item.title}</h4>
+            <p class="text-xs font-bold text-[#002FA7] mt-1">${formatRs(item.price)}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateQty(${idx}, -1)" class="w-8 h-8 rounded-full bg-white border border-gray-200 text-xs font-bold hover:border-[#002FA7]">-</button>
+              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-8 h-8 rounded-full bg-white border border-gray-200 text-xs font-bold hover:border-[#002FA7]">+</button>
+            </div>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="w-9 h-9 rounded-full hover:bg-red-50 text-gray-400 hover:text-red-500 text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(title, price, image) {
+      const existing = cart.find(i => i.title === title);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ title, price, qty: 1, image });
+      }
+      renderCart();
+      showToast(`Added "${title}" to your esnapkart bag`);
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function openQuickView(title, price, category, image, desc) {
+      document.getElementById('qvTitle').textContent = title;
+      document.getElementById('qvPrice').textContent = formatRs(price);
+      document.getElementById('qvCategory').textContent = category;
+      document.getElementById('qvImg').src = image;
+      document.getElementById('qvDesc').textContent = desc;
+      
+      const addBtn = document.getElementById('qvAddBtn');
+      addBtn.onclick = () => {
+        addToCart(title, price, image);
+        closeQuickView();
+      };
+
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      showToast(`Subscribed ${input.value} to esnapkart Studio List!`);
+      input.value = '';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Initialize Storefront
+    window.addEventListener('DOMContentLoaded', () => {
+      initLandscapeBanner();
+      renderJustForYou(justForYouProducts);
+      renderCart();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> About esnapkart — Welcome to esnapkart</title>
+  <!-- Google Fonts: Plus Jakarta Sans for the esnapkart wordmark -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Classic early-2004 directory typography */
+    body {
+      font-family: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Signature esnapkart lowercase wordmark */
+    .snapkart-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      text-transform: lowercase;
+    }
+
+    /* Classic halftone/binary matrix pattern on left side of top blue banner */
+    .classic-matrix-bg {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 24, 92, 0.85) 0%, rgba(0, 47, 167, 0.2) 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+
+    /* Classic crisp 1px royal blue border */
+    .classic-border {
+      border: 1px solid #002FA7;
+    }
+
+    .classic-link {
+      color: #002FA7;
+      text-decoration: none;
+    }
+    .classic-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#002FA7] selection:text-white">
+
+  <!-- Main Centered Classic Directory Container -->
+  <div class="w-full max-w-[880px] mx-auto px-2 sm:px-4 pt-3 pb-12">
+
+    <!-- ==================== TOP CLASSIC ROYAL BLUE HEADER BANNER ==================== -->
+    <header class="w-full bg-[#002FA7] border border-[#001D6E] text-white overflow-hidden">
+      <div class="flex flex-col sm:flex-row items-stretch justify-between min-h-[72px]">
+        
+        <!-- Left Decorative Halftone Matrix + Subtle Watermark -->
+        <div class="classic-matrix-bg hidden sm:flex items-center px-4 w-[240px] md:w-[300px] relative overflow-hidden select-none border-r border-[#1F4BC2]">
+          <div class="text-[9px] font-mono leading-[1.15] tracking-widest text-white/30 break-all">
+            01100101 01110011 01101110 01100001 01110000 01101011 01100001 01110010 01110100
+            10110100 01001110 11010010 00101101 10011010 01110101 11100101 00111001 10101100
+          </div>
+          <!-- Subtle esnapkart Emblem Watermark -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+            <svg class="w-16 h-16" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="white" stroke-width="5"/>
+              <g transform="rotate(-17 60 60)">
+                <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="white"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right [ esnapkart ] Logo Only -->
+        <div class="flex-1 flex items-center justify-center sm:justify-end px-5 py-3">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-white hover:opacity-95 focus:outline-none" aria-label="esnapkart home">
+            <span class="text-2xl sm:text-[28px] font-light tracking-tight text-white/90">[</span>
+            <span class="inline-flex items-center gap-[2px]">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="4 4 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="56" fill="white"/>
+                <g transform="rotate(-17 60 60)">
+                  <path d="M88 61.5C88 44.5 75.8 32 59.5 32C42.5 32 30 44.8 30 61.5C30 78.5 42.8 90.5 60.5 90.5C71.5 90.5 80.6 85.8 85.8 78.2L75.4 70.6C72.1 75.2 66.8 77.8 60.5 77.8C51.2 77.8 44.6 72.3 43.4 64.2H87.8C87.9 63.3 88 62.4 88 61.5ZM43.7 53.6C45.3 46.6 51.3 42.2 59.3 42.2C67.4 42.2 73.1 46.7 74.4 53.6H43.7Z" fill="#002FA7"/>
+                </g>
+              </svg>
+              <span class="snapkart-wordmark text-[24px] sm:text-[30px] text-white">snapkart</span>
+            </span>
+            <span class="text-2xl sm:text-[28px] font-light tracking-tight text-white/90">]</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ==================== FULL-WIDTH MAIN CLASSIC BORDERED FRAME ==================== -->
+    <main class="mt-2.5 w-full classic-border bg-white">
+      
+      <!-- Top Royal Blue Title Bar -->
+      <div class="bg-[#002FA7] text-white px-3.5 py-1.5 text-[12px] font-bold tracking-wide">
+        Welcome to esnapkart!
+      </div>
+
+      <!-- Main Inner Content Padding -->
+      <div class="px-4 sm:px-10 md:px-14 py-7 sm:py-10">
+        
+        <!-- Large Bold Centered Page Heading -->
+        <h1 class="text-center text-xl sm:text-[25px] font-bold text-[#111111] tracking-tight mb-7 sm:mb-9">
+          [ About esnapkart ]
+        </h1>
+
+        <!-- Inner Box 1: The Project -->
+        <section id="project-box" class="classic-border mb-6 sm:mb-8">
+          <div class="bg-[#002FA7] text-white px-3 py-1 text-[11px] sm:text-[12px] font-bold">
+            The Project
+          </div>
+          <div class="px-4 sm:px-8 py-6 sm:py-7 text-center bg-white">
+            <p class="text-[12px] sm:text-[13px] text-[#1A1A1A] leading-[1.65] max-w-[560px] mx-auto">
+              esnapkart is an online marketplace that connects shoppers across Nepal with curated everyday essentials, modern lifestyle goods, and seamless eSewa &amp; Cash on Delivery checkout.
+            </p>
+          </div>
+        </section>
+
+        <!-- Inner Box 2: The People -->
+        <section id="people-box" class="classic-border">
+          <div class="bg-[#002FA7] text-white px-3 py-1 text-[11px] sm:text-[12px] font-bold">
+            The People
+          </div>
+          <div class="px-4 sm:px-8 py-7 sm:py-8 bg-white">
+            <div class="max-w-[460px] mx-auto space-y-3.5 text-[12px] sm:text-[13px]">
+              
+              <!-- Founder & CEO Row -->
+              <div class="grid grid-cols-1 xs:grid-cols-2 gap-1 xs:gap-5 items-baseline text-center xs:text-left">
+                <div class="xs:text-right font-bold">
+                  <a href="#people-box" onclick="showFounderNote('ANJAL RAJBANSHI — Founder & CEO of esnapkart')" class="classic-link uppercase tracking-wide">
+                    ANJAL RAJBANSHI
+                  </a>
+                </div>
+                <div class="text-[#1A1A1A] font-medium">
+                  Founder &amp; CEO
+                </div>
+              </div>
+
+              <!-- Co-Founder & CFO Row -->
+              <div class="grid grid-cols-1 xs:grid-cols-2 gap-1 xs:gap-5 items-baseline text-center xs:text-left">
+                <div class="xs:text-right font-bold">
+                  <a href="#people-box" onclick="showFounderNote('BIKASH RAJBANSHI — Co-Founder & CFO of esnapkart')" class="classic-link uppercase tracking-wide">
+                    BIKASH RAJBANSHI
+                  </a>
+                </div>
+                <div class="text-[#1A1A1A] font-medium">
+                  Co-Founder &amp; CFO
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Subtle leadership note when clicking a founder name -->
+            <p id="founderStatusNote" class="hidden mt-4 text-center text-[11px] text-[#002FA7] font-medium"></p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // Show subtle leadership note on click
+    function showFounderNote(text) {
+      const note = document.getElementById('founderStatusNote');
+      if (!note) return;
+      note.textContent = text;
+      note.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
